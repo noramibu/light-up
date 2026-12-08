@@ -1,18 +1,18 @@
 package me.noramibu.lightup.command;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import me.noramibu.lightup.config.Config;
 import me.noramibu.lightup.model.LightUpType;
 import me.noramibu.lightup.task.Task;
 import me.noramibu.lightup.task.TaskManager;
-import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.commands.arguments.blocks.BlockInput;
 import net.minecraft.commands.arguments.blocks.BlockStateArgument;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -34,7 +34,6 @@ public final class LightUpCommandCommon {
 
     public static void register(
             CommandDispatcher<CommandSourceStack> dispatcher,
-            CommandBuildContext registryAccess,
             TaskManager manager,
             Config config,
             Predicate<CommandSourceStack> permission
@@ -64,17 +63,13 @@ public final class LightUpCommandCommon {
                     }
                     return 1;
                 }))
-                .then(argument("block", BlockStateArgument.block(registryAccess))
-                        .then(argument("min_light_level", IntegerArgumentType.integer(0, 15))
-                                .then(argument("range", IntegerArgumentType.integer(0))
-                                        .then(argument("include_skylight", BoolArgumentType.bool())
-                                                .then(argument("lightup_type", StringArgumentType.string())
-                                                        .suggests((ctx, builder) -> {
-                                                            builder.suggest("surface");
-                                                            builder.suggest("cave");
-                                                            builder.suggest("all");
-                                                            return builder.buildFuture();
-                                                        })
+                .then(argument("block", BlockStateArgument.block())
+                        .then(argument("min_light_level", IntegerArgument.integer(0, 15))
+                                .then(argument("range", IntegerArgument.integer(0))
+                                        .then(argument("include_skylight", BooleanArgument.bool())
+                                                .then(argument("lightup_type", StringArgument.string())
+                                                        .suggests(SuggestLiteralString.suggestLiteral(
+                                                                "surface", "cave", "all"))
                                                         .executes(ctx -> execute(ctx, manager, config)))))));
 
         dispatcher.register(root);
@@ -95,10 +90,10 @@ public final class LightUpCommandCommon {
 
         BlockInput parsed = BlockStateArgument.getBlock(ctx, "block");
         BlockState state = parsed.getState();
-        int min = IntegerArgumentType.getInteger(ctx, "min_light_level");
-        int range = IntegerArgumentType.getInteger(ctx, "range");
-        boolean includeSky = BoolArgumentType.getBool(ctx, "include_skylight");
-        String typeStr = StringArgumentType.getString(ctx, "lightup_type");
+        int min = IntegerArgument.getInteger(ctx, "min_light_level");
+        int range = IntegerArgument.getInteger(ctx, "range");
+        boolean includeSky = BooleanArgument.getBool(ctx, "include_skylight");
+        String typeStr = StringArgument.getString(ctx, "lightup_type");
         LightUpType type;
         try {
             type = LightUpType.valueOf(typeStr.toUpperCase(Locale.ROOT));

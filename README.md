@@ -1,6 +1,6 @@
 # Light Up (Fabric, Quilt, NeoForge)
 
-Light Up places light sources automatically around players to brighten caves or surfaces, with per-tick pacing and undo support. This repository targets Fabric, Quilt, and NeoForge for Minecraft 26.3.
+Light Up places light sources automatically around players to brighten caves or surfaces, with per-tick pacing and undo support. This repository targets Fabric and NeoForge for Minecraft 26.4. The Quilt module builds against 26.4, but running it requires a Quilt Loader release compatible with the 26.4 Fabric API.
 
 Demo video: https://youtu.be/0liju6_XNwA
 
@@ -12,7 +12,7 @@ Demo video: https://youtu.be/0liju6_XNwA
 - Per-player undo of the last lighting task
 - Action-bar style progress (toggle/format configurable)
 - JSON configuration with live reload
-- Fabric, Quilt, and NeoForge support for Minecraft 26.3
+- Fabric and NeoForge support for Minecraft 26.4
 
 ## Commands
 - `/lightup reload` - reloads `config/light-up.json`

@@ -36,7 +36,8 @@ processResources {
             mod_license            : mod_license,
             java_version           : java_version,
             minecraft_version_range: minecraft_version_range_fabric,
-            fabric_loader          : fabric_loader_version
+            fabric_loader          : fabric_loader_version,
+            fabric_api             : fabric_api_version
     ]
 
     inputs.properties props

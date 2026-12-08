@@ -23,11 +23,11 @@ public class LightUp {
         NeoForge.EVENT_BUS.addListener(this::onRegisterCommands);
         NeoForge.EVENT_BUS.addListener(this::onPlayerLoggedIn);
         NeoForge.EVENT_BUS.addListener(this::onServerTick);
-        LOGGER.info("Light Up initialized for NeoForge 26.3");
+        LOGGER.info("Light Up initialized for NeoForge 26.4");
     }
 
     private void onRegisterCommands(RegisterCommandsEvent event) {
-        LightUpCommand.register(event.getDispatcher(), event.getBuildContext(), taskManager, cfg);
+        LightUpCommand.register(event.getDispatcher(), taskManager, cfg);
     }
 
     private void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
